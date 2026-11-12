@@ -1,4 +1,4 @@
-# Ardania Info HUD – Wiki & Benutzerhandbuch (v2.0.0)
+# Ardania Info HUD – Wiki & Benutzerhandbuch (v2.0.1)
 
 > 🌐 **Sprache / Language:** **Deutsch** | [English Version](Home-EN)
 
@@ -135,7 +135,7 @@ Im dritten Reiter konfigurierst du, **wann und wie oft** die Mod Werte mit Ardan
 
 | Button | Mögliche Werte *(Standard)* | Funktion |
 | :--- | :--- | :--- |
-| **Automatischer Sync** | `An` *(Standard)* / `Aus` | Aktiviert oder deaktiviert den automatischen Hintergrund-Abgleich (sowohl ereignisbasiert nach Job-Verdiensten/Votes als auch die periodischen Abfragen). Alle Befehle werden mit mindestens **1.500 ms Abstand** gesendet und bei `/afk` (bis 10 Blöcke Bewegung), 5 Minuten Inaktivität, geöffnetem Chat oder auf dem Fallback-Server `[F]` automatisch pausiert. |
+| **Automatischer Sync** | `An` *(Standard)* / `Aus` | Aktiviert oder deaktiviert den automatischen Hintergrund-Abgleich (sowohl ereignisbasiert nach Job-Verdiensten/Votes als auch die periodischen Abfragen). Alle Befehle werden mit mindestens **1.500 ms Abstand** gesendet und bei `/afk` (bis 10 Blöcke Bewegung), 5 Minuten Inaktivität (aktives Chatten zählt als Aktivität), **jedem geöffneten Chat/Screen** (inkl. LabyClient-Chat, Inventar/Kisten) samt **2,5 s Nachlaufzeit** nach dem Schließen sowie auf dem Fallback-Server `[F]` automatisch pausiert. |
 | **Geld Cooldown** | `15s`, `30s` *(Standard)*, `60s`, `120s` | Mindestabstand in Sekunden zwischen automatischen `/geld`-Abfragen, nachdem ein Einkommen in der Actionbar erkannt wurde. |
 | **Punkte Intervall** | `30s`, `60s` *(Standard)*, `120s`, `300s` | Zeitabstand für regelmäßige Hintergrund-Abfragen von `/ardapoints me` im aktiven Spielbetrieb. |
 | **Spielzeit Intervall** | `15m`, `30m`, `60m` *(Standard)*, `120m` | Zeitabstand in Minuten für regelmäßige `/ontime`-Abgleiche. Dazwischen rechnet der Client deine Spielzeit lokal pro Minute weiter. |
@@ -156,7 +156,7 @@ Im dritten Reiter konfigurierst du, **wann und wie oft** die Mod Werte mit Ardan
 
 * **Fertig** *(unten in jedem Tab)*: Speichert sämtliche Einstellungen sofort in `.minecraft/config/ardania_hud.json` und schließt das Menü. (Zusätzlich speichert jeder Button seine Änderung direkt beim Klick.)
 * **Standard-Tastenbelegungen** *(unter `Optionen → Steuerung → Tastenbelegung → Ardania Info HUD`)*:
-  * **`J`** *(Standard)*: Löst manuell einen leisen Komplettabgleich aller Werte aus.
+  * **`J`** *(Standard)*: Löst manuell einen leisen Komplettabgleich aller Werte aus *(wird bei geöffnetem Chat oder Menü – auch im LabyClient – ignoriert)*.
   * **HUD ein-/ausblenden** *(standardmäßig nicht belegt)*: Schaltet das HUD auf Tastendruck ein bzw. aus.
 * Für Entwickler sind weitere Code-Details und Build-Hinweise zu den Javadocs auf der Seite [Entwickler & Javadocs](Entwickler-Javadocs) beschrieben.
 

@@ -48,12 +48,12 @@ build/docs/javadoc/index.html
 | :--- | :--- |
 | `ArdaniaConfig` | Persistent JSON configuration (`config/ardania_hud.json`), option enums (`HudPosition`, `HudLanguage`, `HudRow`, `JobProgressStyle`, `ServerVisibility`, `ServerOverride`), validation & clamping |
 | `ArdaniaState` | Thread-safe state store for Euronen (`BigDecimal`), ArdaPoints, Jobs (`JobEntry`), per-world playtimes (`ServerPlaytimeEntry`), session profit, and JSON cache (`ardania_hud_cache.json`) |
-| `ArdaniaMessageParser` | Regex parser for chat & action-bar messages (`[ArdaBank]`, ArdaPoints, `[ArdaniaJobs]`, `/ontime`, unknown command errors) with foreign-player query isolation |
+| `ArdaniaMessageParser` | Regex parser for chat & action-bar messages (`[ArdaBank]`, ArdaPoints, `[ArdaniaJobs]`, `/ontime`, unknown command errors), quest notification filtering, `§m`/Unicode separator detection, and foreign-player query isolation (`/ontime` & `[ArdaniaJobs] Spieler:`) |
 | `ArdaniaServerDetector` | Pure sub-server detection logic (`Header - Tag` delta, explicit header hints, same-world tags, Creative game mode, command tree signals, `Source` & `Detection`) |
-| `ArdaniaSyncManager` | Passive rate-limited command queue (≥ 1,500 ms delay), `/afk` & 10-block protection, `[F]` Fallback safety, moderator command compatibility, and periodic sync timers |
+| `ArdaniaSyncManager` | Passive rate-limited command queue (≥ 1,500 ms delay), universal screen/LabyClient guard (`isAnyScreenOpen` + 2.5 s grace period), `/afk` & 10-block protection, `[F]` Fallback safety, per-category response suppression (incl. 8 s `/ontime` block tracking), and periodic sync timers |
 | `HudLayout` | Ergonomic layout engine per DIN EN ISO 9241-110 (6 anchors, custom coordinates, viewport clamping, smoothstep slide easing, 2px progress bars) |
 | `ArdaniaI18n` | Client-side localization loader (`de_de`, `en_us`, `es_es`, `fr_fr`) supporting live language switching independently of the Minecraft client language |
-| `ArdaniaChatListener` | Fabric chat/command listener, silent auto-sync response suppression, and `/ardaniahud` client command registration |
+| `ArdaniaChatListener` | Fabric chat/command listener (`ALLOW_GAME`, `ALLOW_CHAT`, `CHAT`, `COMMAND`), silent auto-sync response suppression, and `/ardaniahud` client command registration |
 | `TabListSnapshot` | Snapshot holder for the latest captured tab-list header and footer text |
 | `ArdaniaModMenuApiImpl` | Entrypoint for optional ModMenu integration |
 | `mixin.ClientPacketListenerMixin` | Non-destructive `@Inject(at = @At("TAIL"))` mixin capturing `ClientboundTabListPacket` header/footer updates |

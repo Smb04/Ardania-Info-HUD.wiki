@@ -1,4 +1,4 @@
-# Ardania Info HUD – Wiki & User Guide (v2.0.0)
+# Ardania Info HUD – Wiki & User Guide (v2.0.1)
 
 > 🌐 **Language / Sprache:** [Deutsch](Home) | **English**
 
@@ -135,7 +135,7 @@ Use this tab to configure **background sync behavior & cooldowns**, **sub-server
 
 | Button | Options *(Default)* | Description |
 | :--- | :--- | :--- |
-| **Periodic Auto-Sync** | `ON` *(Default)* / `OFF` | Enables or disables automatic background queries (both event-triggered syncs after earnings/votes and periodic timers). Queries are rate-limited to ≥ **1,500 ms** apart and automatically pause during `/afk` (until moving 10 blocks), after 5 minutes of inactivity, while chat is open, or on the `[F]` Fallback server. |
+| **Periodic Auto-Sync** | `ON` *(Default)* / `OFF` | Enables or disables automatic background queries (both event-triggered syncs after earnings/votes and periodic timers). Queries are rate-limited to ≥ **1,500 ms** apart and automatically pause during `/afk` (until moving 10 blocks), after 5 minutes of inactivity (active chatting counts as activity), whenever **any chat or GUI screen is open** (including LabyClient's chat, inventories, and chests) plus a **2.5 s grace period** after closing, or on the `[F]` Fallback server. |
 | **Money Cooldown** | `15s`, `30s` *(Default)*, `60s`, `120s` | Minimum cooldown in seconds between automatic `/geld` checks triggered by action-bar earnings. |
 | **Points Interval** | `30s`, `60s` *(Default)*, `120s`, `300s` | Interval in seconds for periodic `/ardapoints me` refreshes during active play. |
 | **Playtime Interval** | `15m`, `30m`, `60m` *(Default)*, `120m` | Interval in minutes for periodic `/ontime` refreshes. Between syncs, the client increments elapsed minutes locally. |
@@ -156,7 +156,7 @@ Use this tab to configure **background sync behavior & cooldowns**, **sub-server
 
 * **Done** *(bottom of every tab)*: Persists all changes to `.minecraft/config/ardania_hud.json` and closes the settings screen. (Each button also saves immediately when clicked.)
 * **Keybinds** *(under `Options → Controls → Key Binds → Ardania Info HUD`)*:
-  * **`J`** *(Default)*: Manually forces a silent full sync with the server.
+  * **`J`** *(Default)*: Manually forces a silent full sync with the server *(safely ignored while any chat or menu screen is open, including LabyClient)*.
   * **Toggle HUD** *(Unbound by default)*: Instantly toggles HUD visibility on keypress.
 * For contributors, technical notes and Javadoc generation details are available on [Developer & Javadocs](Developer-Javadocs).
 
